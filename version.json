@@ -1,5 +1,5 @@
 {
-  "version": "3.3.1",
-  "date": "2026-12-10",
-  "notes": "Correzione: una scenetta chiesta dal telefono mentre ne gira un'altra ora si vede (prima si sentiva solo la musica)."
+    "version":  "3.4",
+    "date":  "2026-12-10",
+    "notes":  "Timer al volo (/timer 5), conto alla rovescia dei tuoi eventi, avviso di pioggia in arrivo e 4 scenette buffe nuove: pupilla che salta, singhiozzo, slot machine, lente da detective."
 }

@@ -7,7 +7,17 @@ Non si aggiorna mai senza il tuo permesso: la installi tu con **Installa adesso*
 
 ---
 
-## 3.3.1 · 10 dicembre 2026
+## 3.4 · 10 dicembre 2026
+- 🆕 **Timer al volo**: `/timer 5` (minuti), `/timer 90s` o `/timer 1:30`, oppure i pulsanti da 3, 5 e 10 minuti nel
+  pannello. Compare una clessidra con il tempo che manca; alla fine suona, scrive «Tempo scaduto!» e fa festa.
+- 🆕 **Conto alla rovescia**: nel pannello (Frasi e promemoria) scrivi i tuoi eventi, ad esempio `15/08 Ferie`.
+  Sbirciò ti dice ogni mattina quanti giorni mancano, lo mostra nel giro delle schermate (pressione da 1 a 3 secondi)
+  e con `/conto`. Il giorno giusto fa festa.
+- 🆕 **Pioggia in arrivo**: se sta per piovere nella prossima ora te lo dice prima («Tra 20 minuti piove!») e apre
+  l'ombrello. Anche su Telegram.
+- 🆕 **Scenette buffe nuove**: pupilla che salta nell'altro occhio (`/salto`), singhiozzo che passa con un tocco
+  (`/singhiozzo`), slot machine con le pupille (`/slot`), lente da detective (`/detective`).
+
 - 🐞 Una scenetta chiesta dal telefono, da Telegram o dalla seriale mentre ne girava un'altra si sentiva soltanto,
   ma sugli occhi restava quella di prima. Ora parte e si vede subito.
 

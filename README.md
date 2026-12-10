@@ -2,13 +2,11 @@
 
 Qui ci sono solo i file già compilati di Sbirciò (il codice sorgente non è pubblico).
 
-## 🆕 Ultima versione: 3.3.1 (10 dicembre 2026)
-- 🐞 Una scenetta chiesta dal telefono mentre ne gira un'altra ora si vede subito (prima si sentiva solo la musica).
-
-Nella 3.3, appena prima:
-- 🆕 Pannello web nuovo, fatto come un'app, comodo dal telefono.
-- 🆕 Ogni scenetta di festa canta la sua canzoncina: Natale, Halloween, Carnevale, San Valentino, Pasqua, Capodanno, compleanno.
-
+## 🆕 Ultima versione: 3.4 (10 dicembre 2026)
+- 🆕 Timer al volo con la clessidra (`/timer 5`).
+- 🆕 Conto alla rovescia dei tuoi eventi (ferie, viaggi, compleanni...).
+- 🆕 Avviso di pioggia in arrivo nella prossima ora.
+- 🆕 Scenette buffe nuove: pupilla che salta, singhiozzo, slot machine, lente da detective.
 👉 Tutte le novità e le correzioni, versione per versione: [CHANGELOG.md](CHANGELOG.md)
 
 - **Installare dal browser**: apri https://alexsus113.github.io/Sbircio-firmware/ con Chrome o Edge su un computer,
