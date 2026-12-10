@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Sbirciò · Installa</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1b1f24; --muted:#5b6470; --line:#dde1e6; --accent:#2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12151a; --card:#1b2028; --text:#e8ebef; --muted:#a3acb8; --line:#2c333d; --accent:#5b8cff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:32px 20px 48px; }
+  h1 { font-size:2rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:0 0 16px; }
+  h2 { font-size:1.15rem; margin:0 0 10px; display:flex; gap:10px; align-items:center; }
+  .i { display:inline-grid; place-items:center; width:36px; height:36px; border-radius:10px; background:color-mix(in srgb, var(--accent) 14%, transparent); font-size:1.2rem; }
+  ol { margin:0; padding-left:22px; } li { margin:6px 0; }
+  .install { text-align:center; padding:28px 20px; }
+  esp-web-install-button button[slot=activate] { font:inherit; font-weight:600; font-size:1.1rem; color:#fff; background:var(--accent); border:0; border-radius:12px; padding:14px 28px; cursor:pointer; min-height:52px; }
+  esp-web-install-button button[slot=activate]:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
+  .ver { color:var(--muted); font-size:.95rem; margin-top:12px; }
+  .warn { color:var(--muted); }
+  code { background:color-mix(in srgb, var(--muted) 15%, transparent); padding:1px 6px; border-radius:6px; }
+  footer { color:var(--muted); font-size:.9rem; text-align:center; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>👀 Sbirciò</h1>
+  <p class="sub">Installa il programma sul tuo Sbirciò direttamente da qui, senza programmi da scaricare.</p>
+
+  <section class="card install">
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate">⬇️ Installa Sbirciò</button>
+      <span slot="unsupported" class="warn">⚠️ Questo browser non può parlare con la scheda. Apri questa pagina con <b>Chrome</b> o <b>Edge</b> su un computer.</span>
+      <span slot="not-allowed" class="warn">⚠️ Serve una pagina sicura (https).</span>
+    </esp-web-install-button>
+    <p class="ver" id="ver">Versione…</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="i">🔌</span>Come si fa</h2>
+    <ol>
+      <li>Collega Sbirciò al computer con un cavo USB <b>che porta i dati</b> (non solo la ricarica).</li>
+      <li>Premi <b>Installa Sbirciò</b> e scegli la porta che compare (di solito «USB JTAG/serial debug unit»).</li>
+      <li>Se è la prima volta, accetta di <b>cancellare</b> la scheda. Se stai solo aggiornando, non cancellare: così restano le impostazioni.</li>
+      <li>Aspetta la fine (circa un minuto) senza staccare il cavo.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="i">📱</span>Poi, dal telefono</h2>
+    <ol>
+      <li>Gli occhi di Sbirciò ti dicono cosa fare: apri il WiFi del telefono e collegati alla rete <code>Sbircio-Setup</code>.</li>
+      <li>Si apre una pagina: scegli la tua rete WiFi, scrivi la password e rispondi a tre domande (nome, città, compleanno).</li>
+      <li>Premi <b>Salva</b>: Sbirciò si collega, ti saluta per nome e ti dice l'indirizzo del suo pannello, <code>sbircio.local</code>.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="i">⬆️</span>Aggiornamenti</h2>
+    <p>Quando c'è una versione nuova, Sbirciò te lo dice e la trovi nel pannello. Non si aggiorna mai da solo: decidi tu quando premere <b>Installa adesso</b>.</p>
+    <p class="warn" id="notes"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="i">🛟</span>Se non funziona</h2>
+    <ol>
+      <li>Nessuna porta nell'elenco: prova un altro cavo o un'altra presa USB.</li>
+      <li>Si ferma subito con un errore: tieni premuto il tasto <b>BOOT</b> della scheda, collegala, lascia il tasto e riprova.</li>
+    </ol>
+  </section>
+
+  <footer>Sbirciò · un paio d'occhi per la tua scrivania</footer>
+</main>
+<script>
+  fetch('version.json', { cache: 'no-store' }).then(r => r.json()).then(v => {
+    document.getElementById('ver').textContent = 'Versione ' + v.version + ' · ' + new Date(v.date).toLocaleDateString('it-IT');
+    document.getElementById('notes').textContent = 'Novità della ' + v.version + ': ' + v.notes;
+  }).catch(() => { document.getElementById('ver').textContent = ''; });
+</script>
+</body>
+</html>
