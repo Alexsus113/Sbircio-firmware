@@ -23,6 +23,9 @@
   esp-web-install-button button[slot=activate]:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
   .ver { color:var(--muted); font-size:.95rem; margin-top:12px; }
   .warn { color:var(--muted); }
+  .news { border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .news p { margin:0 0 8px; } .news p:last-child { margin:0; }
+  a { color:var(--accent); font-weight:600; }
   code { background:color-mix(in srgb, var(--muted) 15%, transparent); padding:1px 6px; border-radius:6px; }
   footer { color:var(--muted); font-size:.9rem; text-align:center; margin-top:28px; }
 </style>
@@ -39,6 +42,12 @@
       <span slot="not-allowed" class="warn">⚠️ Serve una pagina sicura (https).</span>
     </esp-web-install-button>
     <p class="ver" id="ver">Versione…</p>
+  </section>
+
+  <section class="card news">
+    <h2><span class="i">🆕</span><span id="newsTitle">Novità dell'ultima versione</span></h2>
+    <p id="notes">…</p>
+    <p><a href="https://github.com/Alexsus113/Sbircio-firmware/blob/main/CHANGELOG.md">📜 Tutte le novità e le correzioni, versione per versione</a></p>
   </section>
 
   <section class="card">
@@ -63,7 +72,6 @@
   <section class="card">
     <h2><span class="i">⬆️</span>Aggiornamenti</h2>
     <p>Quando c'è una versione nuova, Sbirciò te lo dice e la trovi nel pannello. Non si aggiorna mai da solo: decidi tu quando premere <b>Installa adesso</b>.</p>
-    <p class="warn" id="notes"></p>
   </section>
 
   <section class="card">
@@ -79,8 +87,9 @@
 <script>
   fetch('version.json', { cache: 'no-store' }).then(r => r.json()).then(v => {
     document.getElementById('ver').textContent = 'Versione ' + v.version + ' · ' + new Date(v.date).toLocaleDateString('it-IT');
-    document.getElementById('notes').textContent = 'Novità della ' + v.version + ': ' + v.notes;
-  }).catch(() => { document.getElementById('ver').textContent = ''; });
+    document.getElementById('newsTitle').textContent = 'Novità della versione ' + v.version;
+    document.getElementById('notes').textContent = v.notes;
+  }).catch(() => { document.getElementById('ver').textContent = ''; document.getElementById('notes').textContent = ''; });
 </script>
 </body>
 </html>
