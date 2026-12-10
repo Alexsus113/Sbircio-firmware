@@ -7,7 +7,10 @@ Non si aggiorna mai senza il tuo permesso: la installi tu con **Installa adesso*
 
 ---
 
-## 3.4 · 10 dicembre 2026
+## 3.4.1 · 10 dicembre 2026
+- ✨ Nel pannello, pagina **Fagli dire**, un testo che comincia con `/` è un comando, come su Telegram:
+  per esempio `/mosca` o `/timer 5`. Il resto scorre sugli occhi come prima.
+
 - 🆕 **Timer al volo**: `/timer 5` (minuti), `/timer 90s` o `/timer 1:30`, oppure i pulsanti da 3, 5 e 10 minuti nel
   pannello. Compare una clessidra con il tempo che manca; alla fine suona, scrive «Tempo scaduto!» e fa festa.
 - 🆕 **Conto alla rovescia**: nel pannello (Frasi e promemoria) scrivi i tuoi eventi, ad esempio `15/08 Ferie`.

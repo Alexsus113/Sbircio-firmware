@@ -1,5 +1,5 @@
 {
-    "version":  "3.4",
+    "version":  "3.4.1",
     "date":  "2026-12-10",
-    "notes":  "Timer al volo (/timer 5), conto alla rovescia dei tuoi eventi, avviso di pioggia in arrivo e 4 scenette buffe nuove: pupilla che salta, singhiozzo, slot machine, lente da detective."
+    "notes":  "Nel pannello, pagina Fagli dire, un testo che comincia con / ora e\u0027 un comando come su Telegram (per esempio /mosca o /timer 5)."
 }

@@ -2,7 +2,10 @@
 
 Qui ci sono solo i file già compilati di Sbirciò (il codice sorgente non è pubblico).
 
-## 🆕 Ultima versione: 3.4 (10 dicembre 2026)
+## 🆕 Ultima versione: 3.4.1 (10 dicembre 2026)
+- ✨ Nel pannello, pagina «Fagli dire», puoi scrivere i comandi come su Telegram (`/mosca`, `/timer 5`).
+
+Nella 3.4, appena prima:
 - 🆕 Timer al volo con la clessidra (`/timer 5`).
 - 🆕 Conto alla rovescia dei tuoi eventi (ferie, viaggi, compleanni...).
 - 🆕 Avviso di pioggia in arrivo nella prossima ora.
